@@ -212,7 +212,8 @@ const logGroup = (log: Logger, title: string, entries: string[]): void => {
 
 export type Confirm = (question: string, defaultYes: boolean) => boolean;
 
-const isInteractive = (): boolean => process.stdin.isTTY === true && process.stdout.isTTY === true;
+const isInteractive = (): boolean =>
+  process.stdin.isTTY === true && process.stdout.isTTY === true && !process.env.CI;
 
 const promptYesNo: Confirm = (question, defaultYes) => {
   if (!isInteractive()) return false;
@@ -333,6 +334,7 @@ export const runCommand = (
   argv: string[],
   cwd: string,
   log: Logger = writeLine,
+  confirm: Confirm = promptYesNo,
 ): CommandOutcome => {
   const line = parseCommandLine(argv);
   if (!line) return { code: runUsage(log) };
@@ -368,7 +370,12 @@ export const runCommand = (
       return { code: 0, watcher: runWatch(repoRoot, paths, line.debounceMs, log) };
     case 'setup':
       return {
-        code: runSetup(repoRoot, log, { hooks: line.hooks, updateBlock: line.updateBlock }),
+        code: runSetup(
+          repoRoot,
+          log,
+          { hooks: line.hooks, updateBlock: line.updateBlock },
+          confirm,
+        ),
       };
     default:
       return { code: runUsage(log) };

@@ -269,7 +269,7 @@ describe('runSetup', () => {
     const root = repo();
     const { lines, log } = collector();
 
-    expect(runSetup(root, log)).toBe(0);
+    expect(runSetup(root, log, {}, () => false)).toBe(0);
     expect(lines[0]).toBe('created:');
     expect(lines).toContain('  .gloss/README.md');
     expect(lines).toContain('  CLAUDE.md');
@@ -279,10 +279,15 @@ describe('runSetup', () => {
 
   test('is idempotent on a second run', () => {
     const root = repo();
-    runSetup(root, () => {});
+    runSetup(
+      root,
+      () => {},
+      {},
+      () => false,
+    );
     const { lines, log } = collector();
 
-    expect(runSetup(root, log)).toBe(0);
+    expect(runSetup(root, log, {}, () => false)).toBe(0);
     expect(lines).toContain('skipped:');
     expect(lines).toContain('  .gloss/README.md');
   });
@@ -565,9 +570,23 @@ describe('runCommand', () => {
     const root = repo();
     writeFiles(root, { 'CLAUDE.md': `${CUSTOMISED_BLOCK}\n` });
 
-    expect(runCommand(['setup', '--no-hooks'], root, () => {}).code).toBe(0);
+    expect(
+      runCommand(
+        ['setup', '--no-hooks'],
+        root,
+        () => {},
+        () => false,
+      ).code,
+    ).toBe(0);
     expect(read(root, 'CLAUDE.md')).toBe(`${CUSTOMISED_BLOCK}\n`);
-    expect(runCommand(['setup', '--no-hooks', '--update-block'], root, () => {}).code).toBe(0);
+    expect(
+      runCommand(
+        ['setup', '--no-hooks', '--update-block'],
+        root,
+        () => {},
+        () => false,
+      ).code,
+    ).toBe(0);
     expect(read(root, 'CLAUDE.md')).toBe(`${readClaudeSnippet()}\n`);
   });
 
