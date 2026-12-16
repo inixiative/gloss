@@ -1,0 +1,2 @@
+# git check-ignore -z --stdin reads and emits NUL-terminated paths
+src/git.ts	raw-nul-separator
