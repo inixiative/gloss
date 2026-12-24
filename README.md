@@ -309,6 +309,10 @@ Measured on `v0.1.1`:
 - **Test suite:** 3,826 lines (129.0 KB) of TypeScript across 17 files in `test/` (297 tests, 736 `expect()` calls across 15 test files).
 - **Built artifacts:** 76.2 KB ESM library bundle (`dist/index.js`), 89.1 KB CLI bundle (`dist/cli.js`), and 7.7 KB type declarations (`dist/index.d.ts`), with zero runtime dependencies and `typescript >=6.0.0` as a peer dependency.
 
+## Contributing
+
+Contributions are welcome. Read the [contributing guide](https://github.com/inixiative/.github/blob/main/CONTRIBUTING.md) before you open a pull request. Aron Greenspan and the inixiative project own all inixiative work, and merged contributions become theirs under the contributor agreement.
+
 ## License
 
 MIT
