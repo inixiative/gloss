@@ -15,7 +15,7 @@ export function stacked() {
 const first = 1,
   second = 2;
 
-// gloss: see ZLT-1
+// gloss: see ACM-1
 export function annotated() {
   return first + second;
 }
